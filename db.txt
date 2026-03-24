@@ -1,0 +1,53 @@
+
+--  BASE DE DATOS: crud_jwt
+
+CREATE DATABASE IF NOT EXISTS crud_jwt
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE crud_jwt;
+
+--  TABLA: producto_categoria
+CREATE TABLE IF NOT EXISTS producto_categoria (
+  id        INT          NOT NULL AUTO_INCREMENT,
+  nombre    VARCHAR(100) NOT NULL,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--  TABLA: producto
+CREATE TABLE IF NOT EXISTS producto (
+  id           INT            NOT NULL AUTO_INCREMENT,
+  nombre       VARCHAR(150)   NOT NULL,
+  precio       DECIMAL(10, 2) NOT NULL,
+  stock        INT            NOT NULL DEFAULT 0,
+  id_categoria INT            NOT NULL,
+  PRIMARY KEY (id),
+  CONSTRAINT fk_producto_categoria
+    FOREIGN KEY (id_categoria)
+    REFERENCES producto_categoria (id)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--  TABLA: error_log
+CREATE TABLE IF NOT EXISTS error_log (
+  id        INT           NOT NULL AUTO_INCREMENT,
+  mensaje   VARCHAR(500)  NOT NULL,
+  stack     TEXT,
+  endpoint  VARCHAR(200),
+  fecha     DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--  DATOS DE PRUEBA
+
+INSERT INTO producto_categoria (nombre) VALUES
+  ('Electrónica'),
+  ('Ropa'),
+  ('Alimentos');
+
+INSERT INTO producto (nombre, precio, stock, id_categoria) VALUES
+  ('Laptop 14"',   2500.00, 10, 1),
+  ('Mouse USB',      35.00, 50, 1),
+  ('Polo básico',    25.00, 80, 2),
+  ('Arroz 1 kg',      3.50, 200, 3);
